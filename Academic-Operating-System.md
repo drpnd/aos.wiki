@@ -1,3 +1,53 @@
 Welcome to the aos wiki!
 
 [x86 instructions](x86 instructions)
+
+
+## Physical memory map
+### Boot monitor
+    Start    End       Description
+    ----------------------------------------------------------
+    00000500 00005fff  free
+    00006000 000061ff  buffer for kernel loader
+    00006200 00007bff  default stack in boot monitor
+    00007c00 00007dff  MBR
+    00007e00 00007fff  free
+    00008000 00008fff  boot information
+    00009000 0000ffff  boot monitor (currently 15*512B used)
+    ----------------------------------------------------------
+    00010000 00079fff  free
+    00079000 0007ffff  page table (at least 24KiB = 6 * 4KiB)
+    00080000 000fffff  free or reserved (We don't use here)
+    ----------------------------------------------------------
+    00100000 00ffffff  reserved for kernel
+    01000000 01ffffff  for processor flags, tss, stack
+    ----------------------------------------------------------
+    * managed by the memory allocator below *
+    ----------------------------------------------------------
+    02000000 --------  free
+
+### Kernel
+    Start    End       Description
+    ----------------------------------------------------------
+    00000500 00007fff  free
+    00008000 00008fff  boot information
+    00009000 0000ffff  free
+    ----------------------------------------------------------
+    00010000 0006ffff  kernel and initpack(ramfs)
+    00070000 00073fff  trampoline (16KiB)
+    00074000 00075fff  GDT (8KiB)
+    00076000 00077fff  IDT (8KiB)
+    00078000 00079fff  free
+    00079000 0007ffff  page table (at least 24KiB = 6 * 4KiB)
+    00080000 000fffff  free or reserved (We don't use here)
+    ----------------------------------------------------------
+    00100000 00ffffff  free
+    ----------------------------------------------------------
+    01000000 0100ffff  BSP (flags, tss, stack)
+    01010000 0101ffff  AP #1
+    ....     01ffffff  for application processors
+    ----------------------------------------------------------
+    * managed by the memory allocator below *
+    ----------------------------------------------------------
+    02000000 --------  free
+
