@@ -33,7 +33,8 @@ Welcome to the aos wiki!
     00008000 00008fff  boot information
     00009000 0000ffff  free
     ----------------------------------------------------------
-    00010000 0006ffff  kernel and initpack(ramfs)
+    00010000 0001ffff  kernel (64KiB)
+    00020000 0006ffff  initramfs (320KiB)
     00070000 00073fff  trampoline (16KiB)
     00074000 00075fff  GDT (8KiB)
     00076000 00077fff  IDT (8KiB)
