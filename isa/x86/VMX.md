@@ -23,6 +23,9 @@ State of VMCS X (cited from Figure 24-1 in the Intel SDM)
     +-------------+						+-------------+
 
 
+No VMCS should ever be active on more than one logical processor. 
+
+
 
 ### VMCS Region
 
@@ -46,10 +49,5 @@ VMCS data are composed of the following six logical groups.
 - VM-exit control fields
 - VM-entry control fields
 - VM-exit information fields
-
-
-
-
-
 
 
