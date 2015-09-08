@@ -52,3 +52,13 @@ Welcome to the aos wiki!
     ----------------------------------------------------------
     02000000 --------  free
 
+### Virtual memory
+    Start    End       Description
+    ----------------------------------------------------------
+    00000000 3fffffff  Kernel
+    ----------------------------------------------------------
+    40000000 bfffffff  Userland application
+    ----------------------------------------------------------
+    c0000000 ffffffff  Kernel
+
+At the current version, we don't implement kernel relocation to the higher address space.  Therefore, unlike other UNIX-like operating systems, 0-1 GiB are also used by kernel and userland applications use 1-3 GiB space.
