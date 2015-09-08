@@ -52,7 +52,7 @@ Welcome to the aos wiki!
     ----------------------------------------------------------
     02000000 --------  free
 
-### Virtual memory
+## Virtual memory
     Start    End       Description
     ----------------------------------------------------------
     00000000 3fffffff  Kernel
