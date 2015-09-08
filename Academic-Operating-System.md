@@ -42,7 +42,7 @@ Welcome to the aos wiki!
     00079000 0007ffff  page table (at least 24KiB = 6 * 4KiB)
     00080000 000fffff  free or reserved (We don't use here)
     ----------------------------------------------------------
-    00100000 00ffffff  free
+    00100000 00ffffff  used by kmem
     ----------------------------------------------------------
     01000000 0100ffff  BSP (flags, tss, stack)
     01010000 0101ffff  AP #1
