@@ -62,3 +62,19 @@ Welcome to the aos wiki!
     c0000000 ffffffff  Kernel
 
 At the current version, we don't implement kernel relocation to the higher address space.  Therefore, unlike other UNIX-like operating systems, 0-1 GiB are also used by kernel and userland applications use 1-3 GiB space.
+
+## Design of memory allocator
+
+* Prefixes
+ * phys\_mem\_ : Physical memory
+ * vmem\_ : Virtual memory
+ * kmem\_ : Kernel memory
+
+### Dependencies
+    malloc() --> mmap() --> vmem_page_alloc() --> phys_mem_page_alloc()
+    (libc)       (syscall)   | for page table entry
+                             v
+                            kmalloc()
+                             |
+                             v
+                            kmem_page_alloc() --> phys_mem_page_alloc()
