@@ -15,7 +15,7 @@ Welcome to the aos wiki!
     00008000 00008fff  boot information
     00009000 0000ffff  boot monitor (currently 15*512B used)
     ----------------------------------------------------------
-    00010000 00079fff  free
+    00010000 00078fff  free
     00079000 0007ffff  page table (at least 24KiB = 6 * 4KiB)
     00080000 000fffff  free or reserved (We don't use here)
     ----------------------------------------------------------
@@ -38,7 +38,7 @@ Welcome to the aos wiki!
     00070000 00073fff  trampoline (16KiB)
     00074000 00075fff  GDT (8KiB)
     00076000 00077fff  IDT (8KiB)
-    00078000 00079fff  free
+    00078000 00078fff  free
     00079000 0007ffff  page table (at least 24KiB = 6 * 4KiB)
     00080000 000fffff  free or reserved (We don't use here)
     ----------------------------------------------------------
@@ -59,22 +59,23 @@ Welcome to the aos wiki!
     ----------------------------------------------------------
     40000000 bfffffff  Userland application
     ----------------------------------------------------------
-    c0000000 ffffffff  Kernel
+    c0000000 e7ffffff  Kernel
+    e8000000 ffffffff  Kernel (for APIC etc.)
 
 At the current version, we don't implement kernel relocation to the higher address space.  Therefore, unlike other UNIX-like operating systems, 0-1 GiB are also used by kernel and userland applications use 1-3 GiB space.
 
 ## Design of memory allocator
 
 * Prefixes
- * phys\_mem\_ : Physical memory
+ * pmem\_ : Physical memory
  * vmem\_ : Virtual memory
  * kmem\_ : Kernel memory
 
 ### Dependencies
-    malloc() --> mmap() --> vmem_page_alloc() --> phys_mem_page_alloc()
+    malloc() --> mmap() --> vmem_page_alloc() --> pmem_page_alloc()
     (libc)       (syscall)   | for page table entry
                              v
                             kmalloc()
                              |
                              v
-                            kmem_page_alloc() --> phys_mem_page_alloc()
+                            kmem_page_alloc() --> pmem_page_alloc()
