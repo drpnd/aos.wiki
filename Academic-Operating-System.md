@@ -64,6 +64,21 @@ Welcome to the aos wiki!
 
 At the current version, we don't implement kernel relocation to the higher address space.  Therefore, unlike other UNIX-like operating systems, 0-1 GiB are also used by kernel and userland applications use 1-3 GiB space.
 
+## Page table (x86-64)
+                  PDPT        PD
+    +------+    +------+    +------+
+    | PML4 |    |      |    | 0-1G | << Pointed from PDPT of any CR3: Shared
+    +------+    +------+    +------+
+                            +------+
+                            | 1-2G |
+                            +------+
+                            +------+
+                            | 2-3G |
+                            +------+
+                            +------+
+                            | 3-4G | << Pointed from PDPT of any CR3: Shared
+                            +------+
+
 ## Design of memory allocator
 
 * Prefixes
