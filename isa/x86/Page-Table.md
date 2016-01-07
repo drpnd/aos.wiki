@@ -75,9 +75,9 @@
 
     63                                                             32
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    | Ignored               | Rsvd. & Address of page table         |
-    |                       |                                       |
-    |                       |                                       |
+    |X| Ignored             | Rsvd. & Address of page table         |
+    |D|                     |                                       |
+    | |                     |                                       |
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
     | Address of page table (contd)         | Ign.  |0|I|A|P|P|U|R|1|
     |                                       |       | |g| |C|W|/|/| |
@@ -89,9 +89,9 @@
 
     63                                                             32
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    | Ignored               | Rsvd. & Address of 4KB page frame     |
-    |                       |                                       |
-    |                       |                                       |
+    |X| Ignored             | Rsvd. & Address of 4KB page frame     |
+    |D|                     |                                       |
+    | |                     |                                       |
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
     | Address of 4KB page frame (contd)     | Ign.|G|P|D|A|P|P|U|R|1|
     |                                       |     | |A| | |C|W|/|/| |
